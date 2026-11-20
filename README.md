@@ -21,188 +21,229 @@ key placed in each socket.*
 
 ## Setup
 
-```
-pip install -r requirements.txt      # cadquery-ocp (OpenCascade), numpy, scipy, matplotlib, trimesh
-pytest                               # 13 tests (9 scenarios, 1 invariance, 3 unit), ~6 min
-python examples/run_all.py           # regenerate everything in results/
+```bash
+pip install -r requirements.txt
+
+# Run the test suite (13 tests)
+pytest
+
+# Run the example assemblies and regenerate the results
+python examples/run_all.py
 ```
 
-The lathe from the brief isn't committed (22 MB, third-party). Put
-`WM290V_RedrawStart.stp` in `data/` ([GrabCAD](https://grabcad.com/library/lathe-wm290-1)).
-Without it the lathe cases are skipped. `build123d` is only needed to rebuild
-the synthetic assemblies; their STEP files are committed.
+The project uses OpenCascade through `cadquery-ocp` for CAD geometry operations, along with NumPy, SciPy, Matplotlib and Trimesh.
+
+The lathe STEP file used in the assignment is not included in the repository because it is a 22 MB third-party file. To run the lathe examples, download `WM290V_RedrawStart.stp` from [GrabCAD](https://grabcad.com/library/lathe-wm290-1) and place it in the `data/` directory. `run_all.py` skips the lathe examples if this file is missing; the test suite does not need it.
+
+`build123d` is only required if you want to regenerate the synthetic test assemblies. Their STEP files are already included in the repository.
 
 ## Usage
 
-```
-python -m automate parts  ASSEMBLY.stp                    # list part instances
-python -m automate faces  ASSEMBLY.stp --instance "Key.1"  # face ids + what each face is
-python -m automate faces  PART.stp
+```bash
+# List the components in an assembly
+python -m automate parts ASSEMBLY.stp
+
+# Inspect the faces of a particular component
+python -m automate faces ASSEMBLY.stp --instance "Key.1"
+
+# Inspect a standalone STEP part
+python -m automate faces PART.stp
+
+# Extract a component from an assembly into a separate STEP file
 python -m automate extract ASSEMBLY.stp --instance "Key.1" -o key.step
 
-# selection on a separate part file (as in the brief), or on a part already in the assembly
-python -m automate match ASSEMBLY.stp --part key.step     --faces 2 4 16 18 -o out/
-python -m automate match ASSEMBLY.stp --instance "Key.1"  --faces 2 4 16 18 -o out/
+# Find matching locations using a separate part file
+python -m automate match ASSEMBLY.stp --part key.step --faces 2 4 16 18 -o out/
+
+# Find matching locations using a component already in the assembly
+python -m automate match ASSEMBLY.stp --instance "Key.1" --faces 2 4 16 18 -o out/
 ```
 
-Face ids are 1-based, in OpenCascade `TopExp::MapShapes(FACE)` order, so they
-match between the part file and its copies in the assembly. The part's own
-copies in the assembly are skipped.
+Face IDs start at 1 and follow OpenCascade's `TopExp::MapShapes(FACE)` ordering. This keeps the face references consistent between a standalone part and its copies in the assembly. The source component itself is excluded from the search.
 
-`-o` writes `report.txt`, `matches.json` (matched face ids, fit, gaps, joint,
-pose), `render.png` and `scene.glb`. The fit window is set with `--clearance`
-(default 0.5 mm, or 3% of diameter), `--interference` (0.05 mm) and
-`--exact-tol` (0.01 mm).
+The `-o` option specifies the output directory. The tool writes four files:
+
+- `report.txt` – readable summary of the matches.
+- `matches.json` – matched face IDs, fit classification, gaps, joint information and calculated pose.
+- `render.png` – image showing the selected faces and their matching locations.
+- `scene.glb` – 3D scene that can be opened in a compatible viewer.
+
+The fit thresholds can be adjusted using `--clearance`, `--interference` and `--exact-tol`. By default, the clearance threshold is 0.5 mm or 3% of the relevant diameter, the interference threshold is 0.05 mm, and the exact-fit tolerance is 0.01 mm.
 
 ## Results
 
-**Lathe (65 parts, ~8,200 faces)**
+### Lathe assembly (65 component instances, approximately 8,200 faces)
 
-| selected | found | fit | joint |
+| Selected faces | Matching location | Fit | Joint |
 |---|---|---|---|
-| chuck key, 4 square-drive faces | socket in **all 3 pinions** | clearance 0.40 (8.2 socket, 7.8 key) | prismatic |
-| 1210 taper-lock bush, outer taper | 80 mm pulley's taper bore | exact | revolute |
-| 1610 taper-lock bush, outer taper | 180 mm pulley's taper bore | exact | revolute |
+| Chuck key – 4 square-drive faces | Socket in all 3 pinions | Clearance: 0.40 mm (8.2 mm socket, 7.8 mm key) | Prismatic |
+| 1210 taper-lock bush – outer taper | 80 mm pulley taper bore | Exact | Revolute |
+| 1610 taper-lock bush – outer taper | 180 mm pulley taper bore | Exact | Revolute |
 
-Both bushes have the same 4° taper, and each still finds only its own pulley.
-The key search also had to reject the engraved letters on the chuck label,
-whose walls happen to be about the right distance apart.
+Both taper-lock bushes have the same 4° taper, but the search finds the corresponding pulley for each one.
 
-**Synthetic assemblies.** I built these in `examples/make_test_assemblies.py`,
-each with parts that should *not* match.
+The chuck key example also produced an interesting false candidate: some engraved lettering on the chuck label had walls at roughly the right spacing. The full face-group matching rejected it.
 
-| case | selected | found | fit | joint | correctly rejected |
+### Synthetic assemblies
+
+I created the synthetic assemblies using `examples/make_test_assemblies.py`. Each scenario includes other geometrically similar features to check whether the matcher can distinguish the intended location from potential false matches.
+
+| Case | Selected faces | Matches found | Fit | Joint | Rejected candidates |
 |---|---|---|---|---|---|
-| 4-jaw chuck | key square drive | 4 sockets | exact | prismatic | square boss, 9.5 mm socket, round hole |
-| keyed shaft | key sides + ends + bottom | 32 mm keyseat | exact | rigid | 17 mm keyseat, hub |
-| keyed shaft | key sides only | keyseat, hub keyway | exact | planar | 17 mm keyseat (key would go through the shaft) |
-| bench vice | jaw channel (3 faces) | vice rail; tight rail | clearance 0.40; exact | prismatic | 19 mm rail |
-| pulley + motor | D-bore (cylinder + flat) | motor D-shaft | exact | prismatic | round shaft, flat too high, 16 mm shaft |
-| idler | round 14 mm bore | 3 × 14 mm shafts | exact | cylindrical | 16 mm shaft |
-| V-belt | 2 belt flanks | its 40° groove | exact | revolute | bigger 40° pulley, 34° SPZ pulley |
-| ball joint | ball | r10; r10.2 socket | exact; clearance 0.20 | spherical | r12 socket |
-| press fit | Ø10.03 pin | 2 × Ø10; Ø10.5 hole | interference 0.015; clearance 0.235 | cylindrical | Ø12 hole |
+| 4-jaw chuck | Key square drive | 4 sockets | Exact | Prismatic | Square boss, 9.5 mm socket, round hole |
+| Keyed shaft | Key sides, ends and bottom | 32 mm keyseat | Exact | Rigid | 17 mm keyseat, hub |
+| Keyed shaft | Key sides only | Keyseat, hub keyway | Exact | Planar | 17 mm keyseat (the key would pass through the shaft) |
+| Bench vice | Jaw channel (3 faces) | Vice rail, tight rail | Clearance 0.40 mm; exact | Prismatic | 19 mm rail |
+| Pulley + motor | D-bore (cylinder + flat) | Motor D-shaft | Exact | Prismatic | Round shaft, incorrectly positioned flat, 16 mm shaft |
+| Idler | Round 14 mm bore | 3 × 14 mm shafts | Exact | Cylindrical | 16 mm shaft |
+| V-belt | 2 belt flanks | 40° groove | Exact | Revolute | Larger 40° pulley, 34° SPZ pulley |
+| Ball joint | Ball | R10 and R10.2 sockets | Exact; clearance 0.20 mm | Spherical | R12 socket |
+| Press fit | Ø10.03 mm pin | 2 × Ø10 mm holes; Ø10.5 mm hole | Interference 0.015 mm; clearance 0.235 mm | Cylindrical | Ø12 mm hole |
 
-Everything is in `results/<case>/`. `pytest` checks the 9 synthetic scenarios,
-plus 1 test that moving the whole assembly by a rigid motion gives the same
-answer and 3 unit tests (face types, normals, joint names). The synthetic
-assemblies are my own, so they show the method works on known cases; the lathe
-is the only third-party model tested so far.
+The output files for each case are in `results/<case>/`.
+
+The test suite covers the 9 synthetic scenarios, an invariance test that checks whether moving the entire assembly by a rigid transformation changes the result, and 3 unit tests covering face types, normals and joint classification.
+
+The synthetic assemblies were generated specifically for these tests, so they let me check the expected matches and rejected candidates. The lathe is the only third-party assembly I've tested so far.
 
 ## How it works
 
-I treated this like a CAD mate solver run backwards. Instead of dragging a face
-onto a partner, I take the selected faces, flip them into their "mould" (the
-same surfaces, material on the other side), and search the assembly for it.
+I approached this as a CAD mate-finding problem. Normally, a user selects two components and defines how their faces should align. Here, I work backwards: I start with a group of faces on one component and search the assembly for other groups of faces that could form the same mating arrangement.
 
-1. **Describe every face.** Plane, cylinder, cone, sphere or torus, plus its
-   numbers: normal, axis, radius, cone angle. I also record which side the
-   material is on: a shaft is convex, a bore concave. B-splines that are
-   really one of these get converted. Split faces (a bore exported as two
-   halves) are merged.
-2. **Filter by type and size.** A shaft only mates with a bore of the opposite
-   convexity and nearly the same radius; a cone only with a cone of the same
-   angle.
-3. **Keep the group's shape.** Matching faces one at a time gives junk: every
-   8 mm slot matches one side of a key. So the angles and distances *between*
-   the selected faces must reappear in the partner faces. The sign matters: a
-   7.8 mm key (a block) needs a 7.8–8.8 mm slot, never another block. I search
-   this as an interpretation tree  and keep every
-   consistent assignment, which is how all instances get found. That holds
-   within the tolerances and the supported face types, and up to a cap of
-   20,000 assignments. If the cap is hit, the report says the search is
-   incomplete.
-4. **Solve the pose.** Rotation from the directions (Kabsch). Translation from
-   the coaxial and concentric constraints, plus a small LP that puts every
-   plane and cone gap inside the fit window.
-5. **Check it physically:**
-   - the faces really overlap (area-sampled, inside the face boundary, not
-     just on the same infinite plane)
-   - all the faces touch at one common position, so faces from two different
-     sockets can't combine
-   - the part doesn't go through metal: a Boolean intersection of the moved
-     part with the matched part. This rejects the key going in from inside
-     the pinion, and the long key in the short keyseat. Each match says how
-     far it was checked: Boolean-checked against the matched part, or
-     geometry only if the Boolean failed. The rest of the assembly is not
-     checked.
-6. **Classify.**
-   - **Fit:** the LP gives the lowest and highest gap each face can have
-     while no face overlaps. That range is the play *for that face*: zero is
-     exact, positive is clearance, and a forced overlap is interference. It is
-     not the part's total movement in every direction, and two faces' extremes
-     can't always be reached at the same time. For the vice it means each jaw
-     side can open from 0 to 0.4 mm.
-   - **Joint:** each contact blocks motion along its normal. The motions that
-     survive (a null space) give the degrees of freedom and the joint name.
-     This is a local, small-motion classification from sampled contacts, not
-     a full joint solver.
+### 1. Extract the face geometry
 
-**What I compare, and why.**
+I use OpenCascade to inspect the faces of each component. For every face, I identify its surface type (plane, cylinder, cone, sphere or torus) and extract the relevant geometric properties, such as its normal, axis, radius and cone angle.
 
-| property | why |
+I also record the material orientation of the surface. This helps distinguish complementary geometry, such as a convex shaft and a concave bore.
+
+Some STEP files split a single cylindrical surface into multiple faces, so I also handle split faces. B-spline surfaces that represent standard analytic geometry are converted where possible.
+
+### 2. Narrow down the candidates
+
+Before trying to match complete face groups, I filter the possible candidates using surface type, dimensions and orientation.
+
+For example, a cylindrical shaft should match a cylindrical bore of a similar radius, with the material on the opposite side. Similarly, two conical faces should have compatible cone angles.
+
+This removes many unlikely candidates before the more expensive matching stage.
+
+### 3. Match the selected faces as a group
+
+Matching each face independently creates too many false positives. For example, one side of a key could match several unrelated slots.
+
+To avoid this, I compare the relationships between the selected faces, including their relative angles, signed offsets and distances between axes. These relationships should also exist between the candidate faces.
+
+I use an interpretation-tree search to build and check possible face assignments. This allows the search to find multiple valid locations instead of stopping at the first match.
+
+The search is limited to 20,000 assignments. If that limit is reached, the tool reports that the search may be incomplete. Results are also limited to the supported surface types and configured tolerances.
+
+### 4. Calculate the matching position
+
+Once a candidate face group is found, I calculate the rigid transformation needed to align the selected component with it.
+
+I use the Kabsch algorithm to estimate the rotation from corresponding geometric directions. I then solve for the translation using constraints such as coaxial and concentric alignment.
+
+For planar and conical contacts, I use linear programming (LP) to find positions where the face gaps remain within the configured fit limits.
+
+### 5. Verify the match
+
+A geometrically similar surface is not necessarily a valid match, so I run additional checks:
+
+- **Surface contact:** Check that the faces overlap within their actual boundaries, using sampled points rather than relying only on infinite surface alignment.
+- **Consistent placement:** Check that all selected faces can match at the same component position. This prevents faces from different sockets being combined into one result.
+- **Material interference:** Use a Boolean intersection to check whether the moved component overlaps the matched component.
+
+The collision check helps reject cases such as a key passing through the material of a pinion or a key that is too long for its keyseat.
+
+Each result also records whether the Boolean check succeeded. If the Boolean operation fails, the result is marked as geometry-only rather than being treated as collision-verified. Currently, collision checking is limited to the matched component, not the entire assembly.
+
+### 6. Determine the fit and joint type
+
+After finding and checking a match, I calculate two things.
+
+**Fit classification**
+
+I use linear programming to estimate the minimum and maximum gap possible for each contact while satisfying the other geometric constraints and avoiding overlap.
+
+- **Exact:** The gap is approximately zero.
+- **Clearance:** There is a positive gap between the mating surfaces.
+- **Interference:** The geometry requires overlap within the configured fit model.
+
+These values describe the gap at individual contacts. They should not be interpreted as the total movement or mechanical play of the component in every direction. The maximum and minimum gaps at different contacts may not be achievable simultaneously.
+
+**Joint classification**
+
+I use the contact normals and contact positions to build a set of motion constraints. A null-space calculation then identifies the small rigid-body motions that remain possible.
+
+Based on the remaining degrees of freedom, the tool assigns a joint type such as rigid, prismatic, revolute, cylindrical or spherical.
+
+This is a local kinematic classification based on the sampled contacts. It does not yet simulate the complete movement or insertion path of the component.
+
+### Geometry used during matching
+
+| Property | Why it matters |
 |---|---|
-| surface type, radius, cone angle | a 14 mm shaft can't go in a 16 mm bore; a 40° belt doesn't sit in a 34° groove |
-| material side (normal, convex/concave) | shaft and bore are the same surface; only the metal side differs |
-| angles between faces | the selection is rigid, so its angles must reappear |
-| signed offsets and axis distances | slot vs block of the same width, key length, groove spacing |
-| contact area | faces must actually touch, not just be coplanar |
-| volume (Boolean) | no passing through metal |
-| achievable gaps (LP) | exact vs clearance vs interference, with the number |
-| kinematics (contact null space) | which way it can still move: rigid, prismatic, revolute… |
+| Surface type and dimensions | Filters candidates with incompatible geometry, such as a 14 mm shaft and a 16 mm bore |
+| Material orientation | Distinguishes complementary surfaces, such as a shaft and a bore |
+| Relative angles | Checks whether the selected faces maintain the same orientation as a group |
+| Signed offsets and axis distances | Helps distinguish slots from blocks and checks feature spacing |
+| Contact area | Confirms that surfaces actually meet within their boundaries |
+| Boolean intersection | Checks for material overlap |
+| Achievable gaps | Helps classify exact, clearance and interference fits |
+| Contact constraints | Determines the remaining degrees of freedom |
 
-Only placement-invariant quantities are compared before solving the pose, so
-position and orientation in the assembly don't matter.
+The initial matching stage uses geometric relationships that do not depend on the component's global position or orientation. The actual position is calculated later when solving the candidate match.
 
-**Why not something else.** ICP or mesh registration needs a starting pose and
-finds one fit, not all of them. Shape descriptors can't tell a slot from a
-block. A learned model has no training data here, and wouldn't tell you
-*why* something matched.
+### Why I chose this approach
 
-## What breaks
+I considered approaches such as ICP and mesh registration, but they are not a good fit for this particular problem. They generally need an initial alignment and are more suited to finding a registration between two shapes than searching an entire assembly for multiple possible mating locations.
 
-- **Same-size features really do fit.** A 20.4 mm channel also fits over any
-  20 mm plate edge. The tool reports it; it can't know intent. (I made the
-  test vice's plate 25 mm to avoid this.)
-- **Kinematics only labels the joint.** It doesn't check that you can
-  actually slide the part in.
-- **Round-only selections.** With just a bore selected, spin around the axis
-  is free, so I sample it every 30° and keep the first that doesn't collide.
-  It's also the slow case: up to ~3 min.
-- **Collision is only checked against the matched part**, not the rest of
-  the assembly.
-- **Free-form faces are skipped.** Planes, cylinders, cones, spheres and tori
-  are handled (B-splines that are really one of these get converted), but a
-  truly free-form face is ignored with a message.
-- **Nominal sizes only.** A press fit drawn line-to-line shows as exact.
-  STEP doesn't carry H7/g6.
-- **Speed.** The lathe takes ~40 s to index and ~40 s per search, mostly
-  Python-side point classification and Booleans.
-- **Contact thresholds are heuristics** (20% of the smaller face, 10% of the
-  selected one).
+Shape descriptors can help identify similar geometry, but they don't necessarily capture whether a group of faces forms a valid mechanical fit.
 
-## With another week
+A learned model was also not my first choice here. I didn't have a sufficiently large labelled dataset of mating and non-mating face groups, and I wanted the result to be explainable through geometric constraints rather than just a similarity score.
 
-1. Use the free motions from the kinematics to slide the part back out, with
-   collision checks, and only keep fits you can actually assemble.
-2. Cache the assembly index so a search takes seconds, not a minute.
-3. Check collision against every nearby part, and flag "fits, but blocked by
-   the cover".
-4. Solve the spin exactly for round-only selections instead of sampling.
-5. Match free-form faces too: compare them by sampled shape (curvature and
-   point-to-surface distance after the pose is solved) instead of by type.
-6. Group repeats ("3 × pinion socket") and rank by distance from where the
-   part is now.
+For this problem, working directly with the CAD geometry and solving the constraints gave me a more interpretable approach.
 
-## Code
+## Current limitations
 
-```
-automate/step_io.py     STEP -> part instances, face ids
-automate/surfaces.py    face -> plane/cylinder/cone/sphere/torus + numbers, sampling
-automate/matcher.py     search, pose, gaps, contact, collision, fit
-automate/kinematics.py  joint type from contacts
-automate/render.py      PNG + GLB
-automate/cli.py         command line
-examples/               test assembly builder, run-everything script
-tests/                  scenarios, invariance, units
+There are still cases where the geometric match does not necessarily represent a usable mechanical assembly.
+
+- **Geometrically valid but unintended matches:** Two features with compatible dimensions can match even if they were not designed to work together. For example, a 20 mm plate edge can fit inside a 20.4 mm channel. The tool cannot infer design intent from geometry alone.
+- **No insertion-path validation:** The joint classification describes the remaining local degrees of freedom. It does not verify whether the component can physically slide into position.
+- **Round-only selections are slower:** When only a cylindrical face is selected, rotation around its axis is unconstrained. I currently sample this rotation in 30° increments and retain the first non-colliding candidate. This is the slowest case and can take up to approximately 3 minutes.
+- **Collision checking is limited:** The Boolean check is performed against the matched component, not every other component in the assembly.
+- **Free-form geometry is not supported:** Standard analytic surfaces are handled, including B-splines that can be converted to them. Truly free-form B-spline faces are skipped with a message.
+- **Nominal dimensions only:** The tool works with the geometry stored in the STEP file. It does not interpret manufacturing tolerance classes such as H7/g6. A nominal line-to-line fit may therefore be classified as exact.
+- **Performance:** The lathe example takes approximately 40 seconds to index and another 40 seconds per search in the reported run. Much of the time is spent in Python-side point classification and Boolean operations.
+- **Contact thresholds are heuristic:** The current checks use thresholds of 20% of the smaller face area and 10% of the selected face area.
+
+## What I would work on next
+
+Given another week, these would be my priorities:
+
+1. **Check the insertion path:** Use the remaining degrees of freedom to move the component into position and check for collisions along the way.
+2. **Cache the assembly geometry:** Build the face index once and reuse it across searches instead of repeating the indexing work.
+3. **Check the whole assembly:** Include nearby components in collision checking and identify cases where a component fits its target but is blocked by another part.
+4. **Improve round-only matching:** Solve the remaining rotational freedom more directly instead of relying on fixed 30° increments.
+5. **Support free-form surfaces:** Add shape-based comparison using curvature and point-to-surface distances for faces that cannot be represented as standard analytic surfaces.
+6. **Improve result presentation:** Group repeated matches, such as three identical pinion sockets, and rank locations by factors such as their distance from the component's current position.
+
+## Code structure
+
+```text
+automate/
+    step_io.py       STEP import and component extraction
+    surfaces.py      Surface identification, geometry and sampling
+    matcher.py       Candidate search, pose solving, fit and collision checks
+    kinematics.py    Joint classification from contact constraints
+    render.py        PNG and GLB output
+    cli.py           Command-line interface
+
+examples/
+    make_test_assemblies.py
+    run_all.py
+
+tests/
+    test_scenarios.py
+    test_invariance.py
+    test_units.py
 ```
