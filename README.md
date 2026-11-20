@@ -179,8 +179,6 @@ block. A learned model has no training data here, and wouldn't tell you
    point-to-surface distance after the pose is solved) instead of by type.
 6. Group repeats ("3 × pinion socket") and rank by distance from where the
    part is now.
-7. A small browser viewer: click faces, see matches light up (the GLB is
-   already written).
 
 ## Code
 
