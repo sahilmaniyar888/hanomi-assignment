@@ -1,0 +1,7 @@
+cadquery-ocp>=7.7
+numpy
+scipy
+matplotlib
+trimesh
+build123d>=0.8   # only for regenerating the synthetic test assemblies
+pytest

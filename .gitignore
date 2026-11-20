@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# third-party example assembly (22 MB); see README for the download link
+data/WM290V_RedrawStart.stp
