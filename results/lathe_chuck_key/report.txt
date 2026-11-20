@@ -13,15 +13,18 @@ Selected faces:
     selected [4] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.1 faces [6]: parallel planes, gap 0.000..0.400 mm; contact 54.3 mm2 (77%)
     selected [16] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.1 faces [8]: parallel planes, gap 0.000..0.400 mm; contact 54.0 mm2 (77%)
     selected [18] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.1 faces [12]: parallel planes, gap 0.000..0.400 mm; contact 54.3 mm2 (77%)
+    checked: no overlap with the matched part (Boolean check); rest of assembly not checked
 
 [2] CLEARANCE 0.400 mm, prismatic (1 DOF) on 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.2
     selected [2] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.2 faces [4]: parallel planes, gap 0.000..0.400 mm; contact 54.0 mm2 (77%)
     selected [4] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.2 faces [6]: parallel planes, gap 0.000..0.400 mm; contact 54.4 mm2 (77%)
     selected [16] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.2 faces [8]: parallel planes, gap 0.000..0.400 mm; contact 54.0 mm2 (77%)
     selected [18] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.2 faces [12]: parallel planes, gap 0.000..0.400 mm; contact 54.4 mm2 (77%)
+    checked: no overlap with the matched part (Boolean check); rest of assembly not checked
 
 [3] CLEARANCE 0.400 mm, prismatic (1 DOF) on 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.3
     selected [2] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.3 faces [4]: parallel planes, gap 0.000..0.400 mm; contact 54.0 mm2 (77%)
     selected [4] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.3 faces [6]: parallel planes, gap 0.000..0.400 mm; contact 54.3 mm2 (77%)
     selected [16] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.3 faces [8]: parallel planes, gap 0.000..0.400 mm; contact 54.0 mm2 (77%)
     selected [18] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.3 faces [12]: parallel planes, gap 0.000..0.400 mm; contact 54.3 mm2 (77%)
+    checked: no overlap with the matched part (Boolean check); rest of assembly not checked

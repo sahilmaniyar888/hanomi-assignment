@@ -7,9 +7,12 @@ Selected faces:
 
 [1] EXACT, cylindrical (2 DOF) on pulley_shaft/d_shaft_flat_too_high
     selected [4] -> pulley_shaft/d_shaft_flat_too_high faces [7]: concentric (cylinder in cylinder); contact 727.8 mm2 (83%)
+    checked: no overlap with the matched part (Boolean check); rest of assembly not checked
 
 [2] EXACT, cylindrical (2 DOF) on pulley_shaft/motor
     selected [4] -> pulley_shaft/motor faces [7]: concentric (cylinder in cylinder); contact 693.3 mm2 (79%)
+    checked: no overlap with the matched part (Boolean check); rest of assembly not checked
 
 [3] EXACT, cylindrical (2 DOF) on pulley_shaft/round_shaft
     selected [4] -> pulley_shaft/round_shaft faces [7]: concentric (cylinder in cylinder); contact 879.1 mm2 (100%)
+    checked: no overlap with the matched part (Boolean check); rest of assembly not checked

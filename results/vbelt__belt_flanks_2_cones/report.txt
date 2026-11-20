@@ -9,3 +9,4 @@ Selected faces:
 [1] EXACT, revolute (1 DOF) on vbelt/pulley_60_40deg
     selected [1] -> vbelt/pulley_60_40deg faces [5]: coaxial cones (taper); contact 3869.7 mm2 (89%)
     selected [3] -> vbelt/pulley_60_40deg faces [3]: coaxial cones (taper); contact 3869.7 mm2 (89%)
+    checked: no overlap with the matched part (Boolean check); rest of assembly not checked

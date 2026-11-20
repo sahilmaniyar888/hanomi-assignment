@@ -7,6 +7,7 @@
     8,
     9
   ],
+  "search_complete": true,
   "settings": {
     "clearance_abs": 0.5,
     "clearance_rel": 0.03,
@@ -113,6 +114,7 @@
         ]
       ],
       "collision_volume_mm3": 0.0,
+      "verified": "no overlap with the matched part (Boolean check); rest of assembly not checked",
       "notes": []
     },
     {
@@ -208,6 +210,7 @@
         ]
       ],
       "collision_volume_mm3": 0.0,
+      "verified": "no overlap with the matched part (Boolean check); rest of assembly not checked",
       "notes": []
     },
     {
@@ -228,7 +231,7 @@
             4
           ],
           "relation": "coincident (plane on plane)",
-          "gap_min_mm": -0.0,
+          "gap_min_mm": 0.0,
           "gap_max_mm": 0.0,
           "contact_area_mm2": 74.667,
           "contact_fraction": 0.933
@@ -256,7 +259,7 @@
             6
           ],
           "relation": "coincident (plane on plane)",
-          "gap_min_mm": -0.0,
+          "gap_min_mm": 0.0,
           "gap_max_mm": 0.0,
           "contact_area_mm2": 74.667,
           "contact_fraction": 0.933
@@ -303,6 +306,7 @@
         ]
       ],
       "collision_volume_mm3": 0.0,
+      "verified": "no overlap with the matched part (Boolean check); rest of assembly not checked",
       "notes": []
     },
     {
@@ -323,7 +327,7 @@
             4
           ],
           "relation": "coincident (plane on plane)",
-          "gap_min_mm": -0.0,
+          "gap_min_mm": 0.0,
           "gap_max_mm": 0.0,
           "contact_area_mm2": 74.667,
           "contact_fraction": 0.933
@@ -351,7 +355,7 @@
             6
           ],
           "relation": "coincident (plane on plane)",
-          "gap_min_mm": -0.0,
+          "gap_min_mm": 0.0,
           "gap_max_mm": 0.0,
           "contact_area_mm2": 74.667,
           "contact_fraction": 0.933
@@ -398,6 +402,7 @@
         ]
       ],
       "collision_volume_mm3": 0.0,
+      "verified": "no overlap with the matched part (Boolean check); rest of assembly not checked",
       "notes": []
     }
   ]

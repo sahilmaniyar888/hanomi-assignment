@@ -7,9 +7,12 @@ Selected faces:
 
 [1] CLEARANCE 0.235 mm, cylindrical (2 DOF) on press_fit/block
     selected [1] -> press_fit/block faces [9]: concentric (cylinder in cylinder), radial gap 0.235 mm; contact 659.3 mm2 (100%)
+    checked: no overlap with the matched part (Boolean check); rest of assembly not checked
 
 [2] INTERFERENCE 0.015 mm, cylindrical (2 DOF) on press_fit/block
     selected [1] -> press_fit/block faces [7]: concentric (cylinder in cylinder), radial gap -0.015 mm; contact 629.8 mm2 (100%)
+    checked: no overlap with the matched part (Boolean check); rest of assembly not checked
 
 [3] INTERFERENCE 0.015 mm, cylindrical (2 DOF) on press_fit/block
     selected [1] -> press_fit/block faces [8]: concentric (cylinder in cylinder), radial gap -0.015 mm; contact 629.8 mm2 (100%)
+    checked: no overlap with the matched part (Boolean check); rest of assembly not checked

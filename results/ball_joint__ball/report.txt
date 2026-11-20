@@ -7,6 +7,8 @@ Selected faces:
 
 [1] EXACT, spherical (3 DOF) on ball_joint/socket_r10
     selected [1] -> ball_joint/socket_r10 faces [7]: concentric spheres; contact 624.6 mm2 (99%)
+    checked: no overlap with the matched part (Boolean check); rest of assembly not checked
 
 [2] CLEARANCE 0.200 mm, spherical (3 DOF) on ball_joint/socket_r10.2
     selected [1] -> ball_joint/socket_r10.2 faces [7]: concentric spheres, radial gap 0.200 mm; contact 649.8 mm2 (99%)
+    checked: no overlap with the matched part (Boolean check); rest of assembly not checked

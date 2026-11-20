@@ -9,3 +9,4 @@ Selected faces:
 [1] EXACT, prismatic (1 DOF) on pulley_shaft/motor
     selected [4] -> pulley_shaft/motor faces [7]: concentric (cylinder in cylinder); contact 692.5 mm2 (100%)
     selected [5] -> pulley_shaft/motor faces [8]: coincident (plane on plane); contact 173.2 mm2 (100%)
+    checked: no overlap with the matched part (Boolean check); rest of assembly not checked

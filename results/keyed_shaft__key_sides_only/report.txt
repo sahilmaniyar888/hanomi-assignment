@@ -9,7 +9,9 @@ Selected faces:
 [1] EXACT, planar (3 DOF) on keyed_shaft/hub
     selected [2] -> keyed_shaft/hub faces [5]: coincident (plane on plane); contact 70.0 mm2 (46%)
     selected [4] -> keyed_shaft/hub faces [7]: coincident (plane on plane); contact 70.0 mm2 (46%)
+    checked: no overlap with the matched part (Boolean check); rest of assembly not checked
 
 [2] EXACT, planar (3 DOF) on keyed_shaft/shaft
     selected [2] -> keyed_shaft/shaft faces [4]: coincident (plane on plane); contact 70.0 mm2 (84%)
     selected [4] -> keyed_shaft/shaft faces [7]: coincident (plane on plane); contact 70.0 mm2 (84%)
+    checked: no overlap with the matched part (Boolean check); rest of assembly not checked

@@ -13,21 +13,25 @@ Selected faces:
     selected [7] -> chuck4/jaw_screw_1 faces [5]: coincident (plane on plane); contact 74.7 mm2 (93%)
     selected [8] -> chuck4/jaw_screw_1 faces [6]: coincident (plane on plane); contact 74.7 mm2 (93%)
     selected [9] -> chuck4/jaw_screw_1 faces [7]: coincident (plane on plane); contact 74.7 mm2 (93%)
+    checked: no overlap with the matched part (Boolean check); rest of assembly not checked
 
 [2] EXACT, prismatic (1 DOF) on chuck4/jaw_screw_2
     selected [6] -> chuck4/jaw_screw_2 faces [4]: coincident (plane on plane); contact 74.7 mm2 (93%)
     selected [7] -> chuck4/jaw_screw_2 faces [5]: coincident (plane on plane); contact 74.7 mm2 (93%)
     selected [8] -> chuck4/jaw_screw_2 faces [6]: coincident (plane on plane); contact 74.7 mm2 (93%)
     selected [9] -> chuck4/jaw_screw_2 faces [7]: coincident (plane on plane); contact 74.7 mm2 (93%)
+    checked: no overlap with the matched part (Boolean check); rest of assembly not checked
 
 [3] EXACT, prismatic (1 DOF) on chuck4/jaw_screw_3
     selected [6] -> chuck4/jaw_screw_3 faces [4]: coincident (plane on plane); contact 74.7 mm2 (93%)
     selected [7] -> chuck4/jaw_screw_3 faces [5]: coincident (plane on plane); contact 74.7 mm2 (93%)
     selected [8] -> chuck4/jaw_screw_3 faces [6]: coincident (plane on plane); contact 74.7 mm2 (93%)
     selected [9] -> chuck4/jaw_screw_3 faces [7]: coincident (plane on plane); contact 74.7 mm2 (93%)
+    checked: no overlap with the matched part (Boolean check); rest of assembly not checked
 
 [4] EXACT, prismatic (1 DOF) on chuck4/jaw_screw_4
     selected [6] -> chuck4/jaw_screw_4 faces [4]: coincident (plane on plane); contact 74.7 mm2 (93%)
     selected [7] -> chuck4/jaw_screw_4 faces [5]: coincident (plane on plane); contact 74.7 mm2 (93%)
     selected [8] -> chuck4/jaw_screw_4 faces [6]: coincident (plane on plane); contact 74.7 mm2 (93%)
     selected [9] -> chuck4/jaw_screw_4 faces [7]: coincident (plane on plane); contact 74.7 mm2 (93%)
+    checked: no overlap with the matched part (Boolean check); rest of assembly not checked

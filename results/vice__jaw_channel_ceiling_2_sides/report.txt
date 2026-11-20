@@ -11,8 +11,10 @@ Selected faces:
     selected [5] -> vice/tight_rail faces [8]: coincident (plane on plane); contact 437.5 mm2 (100%)
     selected [6] -> vice/tight_rail faces [11]: coincident (plane on plane, can be pushed into contact); contact 892.5 mm2 (100%)
     selected [7] -> vice/tight_rail faces [10]: coincident (plane on plane); contact 437.5 mm2 (100%)
+    checked: no overlap with the matched part (Boolean check); rest of assembly not checked
 
 [2] CLEARANCE 0.400 mm, prismatic (1 DOF) on vice/vice_body
     selected [5] -> vice/vice_body faces [9]: parallel planes, gap 0.000..0.400 mm; contact 422.9 mm2 (100%)
     selected [6] -> vice/vice_body faces [12]: coincident (plane on plane, can be pushed into contact); contact 845.8 mm2 (100%)
     selected [7] -> vice/vice_body faces [11]: parallel planes, gap 0.000..0.400 mm; contact 422.9 mm2 (100%)
+    checked: no overlap with the matched part (Boolean check); rest of assembly not checked

@@ -15,3 +15,4 @@ Selected faces:
     selected [3] -> keyed_shaft/shaft faces [6]: concentric (cylinder in cylinder); contact 46.8 mm2 (100%)
     selected [4] -> keyed_shaft/shaft faces [7]: coincident (plane on plane); contact 84.0 mm2 (100%)
     selected [5] -> keyed_shaft/shaft faces [12]: coincident (plane on plane, can be pushed into contact); contact 242.1 mm2 (100%)
+    checked: no overlap with the matched part (Boolean check); rest of assembly not checked

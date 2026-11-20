@@ -5,6 +5,7 @@
     1,
     3
   ],
+  "search_complete": true,
   "settings": {
     "clearance_abs": 0.5,
     "clearance_rel": 0.03,
@@ -83,6 +84,7 @@
         ]
       ],
       "collision_volume_mm3": 0.0,
+      "verified": "no overlap with the matched part (Boolean check); rest of assembly not checked",
       "notes": []
     }
   ]
