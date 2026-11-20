@@ -85,17 +85,20 @@ def match_to_dict(m: Match) -> dict:
         ],
         "pose": np.round(m.pose, 6).tolist(),
         "collision_volume_mm3": m.collision_volume,
+        "verified": m.verified,
         "notes": m.notes,
     }
 
 
-def format_report(title: str, selected, matches: list[Match]) -> str:
+def format_report(title: str, selected, matches: list[Match], complete: bool = True) -> str:
     lines = [f"# {title}", ""]
     lines.append("Selected faces:")
     for d in selected:
         lines.append(f"  {d.face_id:4d}  {d.summary()}")
     lines.append("")
     lines.append(f"{len(matches)} match(es)")
+    if not complete:
+        lines.append("SEARCH INCOMPLETE: hit the assignment cap, some matches may be missing; select more faces")
     for k, m in enumerate(matches, 1):
         clr = "" if m.fit == "EXACT" else f" {m.clearance:.3f} mm"
         lines.append(f"\n[{k}] {m.fit}{clr}, {m.joint} ({m.dof} DOF) on {', '.join(m.instances)}")
@@ -104,6 +107,7 @@ def format_report(title: str, selected, matches: list[Match]) -> str:
                 f"    selected {p.selected_faces} -> {p.instance_name} faces {p.matched_faces}: "
                 f"{p.relation}; contact {p.contact_area:.1f} mm2 ({p.contact_fraction:.0%})"
             )
+        lines.append(f"    checked: {m.verified}")
         for n in m.notes:
             lines.append(f"    note: {n}")
     return "\n".join(lines) + "\n"
@@ -147,7 +151,7 @@ def run_match(
     selected = [descs[f - 1] for f in face_ids]
     matcher = Matcher(index, settings or Settings(), log=log)
     matches = matcher.find(selected, selected_shape=shape, exclude=exclude)
-    report = format_report(title, selected, matches)
+    report = format_report(title, selected, matches, matcher.search_complete)
     if out:
         outp = Path(out)
         outp.mkdir(parents=True, exist_ok=True)
@@ -156,6 +160,7 @@ def run_match(
             "assembly": str(Path(assembly).name),
             "selected_part": instance or str(Path(part).name),
             "selected_faces": face_ids,
+            "search_complete": matcher.search_complete,
             "settings": vars(matcher.s),
             "matches": [match_to_dict(m) for m in matches],
         }

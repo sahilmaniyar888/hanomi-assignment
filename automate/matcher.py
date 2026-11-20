@@ -466,6 +466,7 @@ class Match:
     score: float
     collision_volume: float | None = None
     notes: list[str] = field(default_factory=list)
+    verified: str = ""  # how far the match was checked
 
     @property
     def instances(self) -> list[str]:
@@ -482,6 +483,8 @@ class Matcher:
         self.index = index
         self.s = settings or Settings()
         self.log = log
+        # False when the search hit Settings.max_leaves: matches may be missing
+        self.search_complete = True
 
     # ---------------------------------------------------------------- public
     def find(
@@ -493,6 +496,7 @@ class Matcher:
     ) -> list[Match]:
         s = self.s
         t_start = time.time()
+        self.search_complete = True
         exclude = exclude or set()
         sel_groups = group_surfaces(selected, -1)
         skipped = [d.face_id for d in selected if d.kind == "other"]
@@ -631,6 +635,7 @@ class Matcher:
 
         rec(0)
         if len(leaves) >= s.max_leaves:
+            self.search_complete = False
             self.log(f"warning: stopped after {s.max_leaves} assignments; the selection is not selective enough")
         return leaves
 
@@ -1052,12 +1057,17 @@ class Matcher:
                 nrm.append(gc.rep.normals_at(contacts[k][3]))
         joint, dof = classify_joint(np.vstack(pts), np.vstack(nrm)) if pts else ("unknown", -1)
         score = min(c[1] for c in contacts) + 1e-6 * sum(c[0] for c in contacts)
-        if collision is None and s.check_collision:
-            notes.append("collision check not run (Boolean failed or no part shape)")
+        if collision is not None:
+            verified = "no overlap with the matched part (Boolean check); rest of assembly not checked"
+        elif s.check_collision:
+            verified = "geometry only: collision check failed or had no part shape"
+        else:
+            verified = "geometry only: collision check switched off"
         return Match(
             pairs=pairs, fit=fit, clearance=round(value, 4), joint=joint, dof=dof,
             pose=G.make_T(R, t), score=score,
             collision_volume=None if collision is None else round(collision[0], 4), notes=notes,
+            verified=verified,
         )
 
     def _other_pieces(self, gs: SurfaceGroup, gc: SurfaceGroup, T: np.ndarray) -> set[int]:

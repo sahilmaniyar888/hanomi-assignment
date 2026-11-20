@@ -23,7 +23,7 @@ key placed in each socket.*
 
 ```
 pip install -r requirements.txt      # cadquery-ocp (OpenCascade), numpy, scipy, matplotlib, trimesh
-pytest                               # 13 tests, ~6 min
+pytest                               # 13 tests (9 scenarios, 1 invariance, 3 unit), ~6 min
 python examples/run_all.py           # regenerate everything in results/
 ```
 
@@ -83,8 +83,11 @@ each with parts that should *not* match.
 | ball joint | ball | r10; r10.2 socket | exact; clearance 0.20 | spherical | r12 socket |
 | press fit | Ø10.03 pin | 2 × Ø10; Ø10.5 hole | interference 0.015; clearance 0.235 | cylindrical | Ø12 hole |
 
-Everything is in `results/<case>/`. `pytest` checks all of these, and checks
-that moving the whole assembly by a random rigid motion gives the same answer.
+Everything is in `results/<case>/`. `pytest` checks the 9 synthetic scenarios,
+plus 1 test that moving the whole assembly by a rigid motion gives the same
+answer and 3 unit tests (face types, normals, joint names). The synthetic
+assemblies are my own, so they show the method works on known cases; the lathe
+is the only third-party model tested so far.
 
 ## How it works
 
@@ -105,7 +108,10 @@ same surfaces, material on the other side), and search the assembly for it.
    the selected faces must reappear in the partner faces. The sign matters: a
    7.8 mm key (a block) needs a 7.8–8.8 mm slot, never another block. I search
    this as an interpretation tree (Grimson & Lozano-Pérez) and keep every
-   consistent assignment, which is how all instances get found.
+   consistent assignment, which is how all instances get found. That holds
+   within the tolerances and the supported face types, and up to a cap of
+   20,000 assignments. If the cap is hit, the report says the search is
+   incomplete.
 4. **Solve the pose.** Rotation from the directions (Kabsch). Translation from
    the coaxial and concentric constraints, plus a small LP that puts every
    plane and cone gap inside the fit window.
@@ -116,13 +122,21 @@ same surfaces, material on the other side), and search the assembly for it.
      sockets can't combine
    - the part doesn't go through metal: a Boolean intersection of the moved
      part with the matched part. This rejects the key going in from inside
-     the pinion, and the long key in the short keyseat.
+     the pinion, and the long key in the short keyseat. Each match says how
+     far it was checked: Boolean-checked against the matched part, or
+     geometry only if the Boolean failed. The rest of the assembly is not
+     checked.
 6. **Classify.**
-   - **Fit:** the LP gives the lowest and highest gap each face can have. The
-     difference is the play: zero is exact, positive is clearance, and a
-     forced overlap is interference.
+   - **Fit:** the LP gives the lowest and highest gap each face can have
+     while no face overlaps. That range is the play *for that face*: zero is
+     exact, positive is clearance, and a forced overlap is interference. It is
+     not the part's total movement in every direction, and two faces' extremes
+     can't always be reached at the same time. For the vice it means each jaw
+     side can open from 0 to 0.4 mm.
    - **Joint:** each contact blocks motion along its normal. The motions that
      survive (a null space) give the degrees of freedom and the joint name.
+     This is a local, small-motion classification from sampled contacts, not
+     a full joint solver.
 
 **What I compare, and why.**
 
