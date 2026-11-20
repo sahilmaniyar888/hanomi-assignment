@@ -107,7 +107,7 @@ same surfaces, material on the other side), and search the assembly for it.
    8 mm slot matches one side of a key. So the angles and distances *between*
    the selected faces must reappear in the partner faces. The sign matters: a
    7.8 mm key (a block) needs a 7.8–8.8 mm slot, never another block. I search
-   this as an interpretation tree (Grimson & Lozano-Pérez) and keep every
+   this as an interpretation tree  and keep every
    consistent assignment, which is how all instances get found. That holds
    within the tolerances and the supported face types, and up to a cap of
    20,000 assignments. If the cap is hit, the report says the search is
