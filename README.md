@@ -15,6 +15,41 @@ python -m automate match data/synthetic/chuck4.step --instance chuck_key --faces
 [4] EXACT, prismatic (1 DOF) on chuck4/jaw_screw_4
 ```
 
+## Write-up in short
+
+**What is matched on, and why**
+
+| property | used as | why |
+|---|---|---|
+| surface kind and its numbers: radius, cone half-angle, torus radii | unary filter | a 14 mm shaft cannot mate with a 16 mm bore; a 40° belt never sits in a 34° groove |
+| material side: outward normal, convex/concave | unary filter + relations | a shaft and a bore share the surface; only the side the metal is on differs |
+| angles between normals / axes / cone openings | pairwise invariant | the selected faces are a rigid group; their angles must reappear in the partner |
+| signed offsets between parallel planes, flat to axis, plane to centre | pairwise invariant | the sign tells a slot (+w) from a block (-w) of the same width |
+| axis-to-axis, axis-to-point, point-to-point distances | pairwise invariant | fix patterns: key end-to-end length, groove flank apex spacing, hole spacing |
+| bounding-box reach | pairwise prune | partner faces cannot be further apart than the selected faces |
+| gaps (linear program over the free translation) | fit verdict | lowest/highest achievable gap per face gives EXACT, CLEARANCE (play) or INTERFERENCE (depth) |
+| overlap area of the faces at the solved pose | verification | the faces must really touch, all at one position, not just lie on the same infinite surface |
+| **volume**: Boolean common of the moved part and the matched part | verification | the part must not pass through metal (key from inside the pinion, long key in a short keyseat) |
+| volume + area + face count | part recognition | the selected part's own copies in the assembly are not matched against themselves |
+| **kinematics**: twist null space of the contact constraints | joint type | each contact forbids motion along its normal; what survives names the pair: rigid, prismatic, revolute, helical, cylindrical, planar, spherical |
+
+Only placement-invariant quantities are compared; the pose is then solved,
+so matches are found anywhere, in any orientation, all of them.
+
+**What breaks:** same-section features genuinely fit (a 20.4 mm channel fits
+any 20 mm plate edge). Kinematics only labels the joint; it does not check
+that the part can be slid in along its free direction (an assembly path).
+Round-only selections sample the free spin. Threads, gear teeth and
+free-form faces are not matched. Collision is checked only against the matched
+parts. Sizes are nominal, with no tolerance classes. Round-only selections take
+up to ~3 min. Details below.
+
+**With another week:** use the free motion from the kinematics to sweep the
+part out along its free directions and keep only fits that can be assembled;
+collision against every nearby part; a cached assembly index (match in
+seconds); gears and threads as higher pairs; group repeats ("3 × pinion
+socket") and rank by distance from the current pose. Details below.
+
 ## Install
 
 Python 3.10+.
@@ -300,19 +335,24 @@ faces (the square key fits its socket 4 ways) are verified once.
 
 ## With another week
 
-1. Cache the assembly index (face descriptions, groups, samples) to disk;
+1. Assembly path from the kinematics: the joint's free motions (the
+   null-space twists) say how the part can move once seated. Sweep the part
+   back out along them with collision checks, and report a fit as
+   *assemblable* only if some free motion takes it clear of the assembly.
+   Today the kinematics only labels the joint.
+2. Cache the assembly index (face descriptions, groups, samples) to disk;
    index once, match many times in seconds.
-2. Collision with *every* part near the pose, using a BVH over part bounding
+3. Collision with *every* part near the pose, using a BVH over part bounding
    boxes, and report blocked fits separately ("fits, but the cover is in the way").
-3. Exact spin for coaxial selections: solve the spin from the nearest
+4. Exact spin for coaxial selections: solve the spin from the nearest
    non-symmetric feature of the selected part instead of sampling.
-4. Higher pairs: gears (pitch-circle and module match on coaxial tooth flank
+5. Higher pairs: gears (pitch-circle and module match on coaxial tooth flank
    patterns), threads (helix pitch and diameter from the B-spline flanks).
-5. Rank and group results: same-part repeats (the 3 pinions) collapsed into
+6. Rank and group results: same-part repeats (the 3 pinions) collapsed into
    "3 × pinion socket", sorted by contact area and distance from the current pose.
-6. An interactive viewer: click faces in the browser, see matches light up,
+7. An interactive viewer: click faces in the browser, see matches light up,
    using the GLB that is already written.
-7. Read PMI/AP242 tolerances where present, to report H7/g6-style fits
+8. Read PMI/AP242 tolerances where present, to report H7/g6-style fits
    instead of drawn gaps.
 
 The alternatives were weaker. Point-cloud or mesh registration (ICP)
