@@ -1,0 +1,11 @@
+# vbelt.step: faces [1, 3] of vbelt/v_belt
+
+Selected faces:
+     1  cone half-angle=70.000deg apex=[0.0, 0.0, -15.338] opens=[0.0, 0.0, 1.0] concave
+     3  cone half-angle=70.000deg apex=[0.0, 0.0, 15.338] opens=[0.0, 0.0, -1.0] concave
+
+1 match(es)
+
+[1] EXACT, revolute (1 DOF) on vbelt/pulley_60_40deg
+    selected [1] -> vbelt/pulley_60_40deg faces [5]: coaxial cones (taper); contact 3869.7 mm2 (89%)
+    selected [3] -> vbelt/pulley_60_40deg faces [3]: coaxial cones (taper); contact 3869.7 mm2 (89%)

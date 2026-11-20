@@ -719,13 +719,40 @@ class Matcher:
         s = self.s
         best: Match | None = None
         for R0, free_axis in self._rotations(sel, cand):
-            spins = [0.0] if free_axis is None else [k * math.pi / 6 for k in range(12)]
+            if free_axis is None:
+                spins, first_wins = [0.0], False
+            else:
+                spin = self._spin_from_positions(sel, cand, R0, free_axis)
+                if spin is not None:
+                    # parallel axes at an offset (two pins): the offset fixes the spin
+                    spins, first_wins = [spin], False
+                else:
+                    # everything is coaxial: the faces look the same at any spin, only
+                    # the rest of the part (collision) can tell; take the first that clears
+                    spins, first_wins = [k * math.pi / 6 for k in range(12)], True
             for spin in spins:
                 R = R0 if free_axis is None else G.axis_angle(free_axis, spin) @ R0
                 m = self._verify_rotation(sel, cand, R, selected_shape)
                 if m is not None and (best is None or m.score > best.score):
                     best = m
+                    if first_wins:
+                        break
         return best
+
+    @staticmethod
+    def _spin_from_positions(sel, cand, R0, axis) -> float | None:
+        """Spin about `axis` that lines up off-axis features (axes, sphere centres), if any."""
+        P, Q = [], []
+        for gs, gc in zip(sel, cand):
+            if gs.kind in (CYL, CONE, TORUS, SPHERE):
+                P.append(R0 @ gs.rep.point)
+                Q.append(gc.rep.point)
+        perp = lambda v: v - np.dot(v, axis) * axis  # noqa: E731
+        for k in range(1, len(P)):
+            vs, vc = perp(P[k] - P[0]), perp(Q[k] - Q[0])
+            if np.linalg.norm(vs) > 1e-3 and np.linalg.norm(vc) > 1e-3:
+                return math.atan2(float(np.dot(np.cross(vs, vc), axis)), float(np.dot(vs, vc)))
+        return None
 
     def _verify_rotation(self, sel, cand, R, selected_shape) -> Match | None:
         s = self.s
@@ -837,7 +864,13 @@ class Matcher:
                     return None
                 r.append(float(GN[i] @ res.x + g0[i]))
             lo_i, hi_i = r
-            out.append((lo_i, hi_i if hi_i < 1e3 else math.inf))
+            if hi_i - lo_i > 1.0:
+                # does the maximum only stop at the search box? then nothing opposes this face
+                big = [(2 * a, 2 * b) for a, b in z_bounds]
+                res = linprog(c=-GN[i], A_ub=A_ub, b_ub=b_ub, bounds=big, method="highs")
+                if res.status == 0 and float(GN[i] @ res.x + g0[i]) > hi_i + 1e-6:
+                    hi_i = math.inf
+            out.append((lo_i, hi_i))
         return out
 
     # ---------------------------------------------------------------- contact
@@ -990,6 +1023,7 @@ class Matcher:
                 if math.isfinite(gmax):
                     plays.append(gmax - gmin)
             inst = self.index.instances[gc.inst]
+            gmin = 0.0 if abs(gmin) < 5e-7 else gmin  # no "-0.000" in reports
             pairs.append(
                 PairResult(
                     selected_faces=gs.face_ids,

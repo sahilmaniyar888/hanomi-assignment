@@ -1,0 +1,12 @@
+# ball_joint.step: faces [1] of ball_joint/ball_stud
+
+Selected faces:
+     1  sphere r=10 centre=[0.0, 0.0, 100.0] convex
+
+2 match(es)
+
+[1] EXACT, spherical (3 DOF) on ball_joint/socket_r10
+    selected [1] -> ball_joint/socket_r10 faces [7]: concentric spheres; contact 624.6 mm2 (99%)
+
+[2] CLEARANCE 0.200 mm, spherical (3 DOF) on ball_joint/socket_r10.2
+    selected [1] -> ball_joint/socket_r10.2 faces [7]: concentric spheres, radial gap 0.200 mm; contact 649.8 mm2 (99%)

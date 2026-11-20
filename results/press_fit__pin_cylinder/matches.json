@@ -1,0 +1,180 @@
+{
+  "assembly": "press_fit.step",
+  "selected_part": "press_fit/pin_10_03",
+  "selected_faces": [
+    1
+  ],
+  "settings": {
+    "clearance_abs": 0.5,
+    "clearance_rel": 0.03,
+    "interference": 0.05,
+    "exact_tol": 0.01,
+    "angle_tol_deg": 0.5,
+    "min_contact": 0.2,
+    "min_selected": 0.1,
+    "check_collision": true,
+    "collision_frac": 0.0002,
+    "max_leaves": 20000
+  },
+  "matches": [
+    {
+      "parts": [
+        "press_fit/block"
+      ],
+      "fit": "CLEARANCE",
+      "clearance_mm": 0.235,
+      "joint": "cylindrical",
+      "degrees_of_freedom": 2,
+      "pairs": [
+        {
+          "selected_faces": [
+            1
+          ],
+          "part": "press_fit/block",
+          "matched_faces": [
+            9
+          ],
+          "relation": "concentric (cylinder in cylinder), radial gap 0.235 mm",
+          "gap_min_mm": 0.235,
+          "gap_max_mm": 0.235,
+          "contact_area_mm2": 659.317,
+          "contact_fraction": 1.0
+        }
+      ],
+      "pose": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          20.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -100.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -10.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "collision_volume_mm3": 0.0,
+      "notes": []
+    },
+    {
+      "parts": [
+        "press_fit/block"
+      ],
+      "fit": "INTERFERENCE",
+      "clearance_mm": 0.015,
+      "joint": "cylindrical",
+      "degrees_of_freedom": 2,
+      "pairs": [
+        {
+          "selected_faces": [
+            1
+          ],
+          "part": "press_fit/block",
+          "matched_faces": [
+            7
+          ],
+          "relation": "concentric (cylinder in cylinder), radial gap -0.015 mm",
+          "gap_min_mm": -0.015,
+          "gap_max_mm": -0.015,
+          "contact_area_mm2": 629.805,
+          "contact_fraction": 1.0
+        }
+      ],
+      "pose": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -60.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -100.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -10.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "collision_volume_mm3": 9.4389,
+      "notes": []
+    },
+    {
+      "parts": [
+        "press_fit/block"
+      ],
+      "fit": "INTERFERENCE",
+      "clearance_mm": 0.015,
+      "joint": "cylindrical",
+      "degrees_of_freedom": 2,
+      "pairs": [
+        {
+          "selected_faces": [
+            1
+          ],
+          "part": "press_fit/block",
+          "matched_faces": [
+            8
+          ],
+          "relation": "concentric (cylinder in cylinder), radial gap -0.015 mm",
+          "gap_min_mm": -0.015,
+          "gap_max_mm": -0.015,
+          "contact_area_mm2": 629.805,
+          "contact_fraction": 1.0
+        }
+      ],
+      "pose": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -20.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -100.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -10.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "collision_volume_mm3": 9.4389,
+      "notes": []
+    }
+  ]
+}

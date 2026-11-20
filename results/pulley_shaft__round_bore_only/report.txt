@@ -1,0 +1,15 @@
+# pulley_shaft.step: faces [4] of pulley_shaft/idler_round_bore
+
+Selected faces:
+     4  cylinder r=7 axis=[0.0, 0.0, 1.0] at [200.0, 150.0, 0.0] concave
+
+3 match(es)
+
+[1] EXACT, cylindrical (2 DOF) on pulley_shaft/d_shaft_flat_too_high
+    selected [4] -> pulley_shaft/d_shaft_flat_too_high faces [7]: concentric (cylinder in cylinder); contact 727.8 mm2 (83%)
+
+[2] EXACT, cylindrical (2 DOF) on pulley_shaft/motor
+    selected [4] -> pulley_shaft/motor faces [7]: concentric (cylinder in cylinder); contact 693.3 mm2 (79%)
+
+[3] EXACT, cylindrical (2 DOF) on pulley_shaft/round_shaft
+    selected [4] -> pulley_shaft/round_shaft faces [7]: concentric (cylinder in cylinder); contact 879.1 mm2 (100%)

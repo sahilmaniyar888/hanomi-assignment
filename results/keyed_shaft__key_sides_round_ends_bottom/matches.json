@@ -1,0 +1,134 @@
+{
+  "assembly": "keyed_shaft.step",
+  "selected_part": "keyed_shaft/key_form_a",
+  "selected_faces": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "settings": {
+    "clearance_abs": 0.5,
+    "clearance_rel": 0.03,
+    "interference": 0.05,
+    "exact_tol": 0.01,
+    "angle_tol_deg": 0.5,
+    "min_contact": 0.2,
+    "min_selected": 0.1,
+    "check_collision": true,
+    "collision_frac": 0.0002,
+    "max_leaves": 20000
+  },
+  "matches": [
+    {
+      "parts": [
+        "keyed_shaft/shaft"
+      ],
+      "fit": "EXACT",
+      "clearance_mm": 0.0,
+      "joint": "rigid",
+      "degrees_of_freedom": 0,
+      "pairs": [
+        {
+          "selected_faces": [
+            1
+          ],
+          "part": "keyed_shaft/shaft",
+          "matched_faces": [
+            5
+          ],
+          "relation": "concentric (cylinder in cylinder)",
+          "gap_min_mm": 0.0,
+          "gap_max_mm": 0.0,
+          "contact_area_mm2": 46.846,
+          "contact_fraction": 1.0
+        },
+        {
+          "selected_faces": [
+            2
+          ],
+          "part": "keyed_shaft/shaft",
+          "matched_faces": [
+            4
+          ],
+          "relation": "coincident (plane on plane)",
+          "gap_min_mm": 0.0,
+          "gap_max_mm": 0.0,
+          "contact_area_mm2": 84.0,
+          "contact_fraction": 1.0
+        },
+        {
+          "selected_faces": [
+            3
+          ],
+          "part": "keyed_shaft/shaft",
+          "matched_faces": [
+            6
+          ],
+          "relation": "concentric (cylinder in cylinder)",
+          "gap_min_mm": 0.0,
+          "gap_max_mm": 0.0,
+          "contact_area_mm2": 46.846,
+          "contact_fraction": 1.0
+        },
+        {
+          "selected_faces": [
+            4
+          ],
+          "part": "keyed_shaft/shaft",
+          "matched_faces": [
+            7
+          ],
+          "relation": "coincident (plane on plane)",
+          "gap_min_mm": 0.0,
+          "gap_max_mm": 0.0,
+          "contact_area_mm2": 84.0,
+          "contact_fraction": 1.0
+        },
+        {
+          "selected_faces": [
+            5
+          ],
+          "part": "keyed_shaft/shaft",
+          "matched_faces": [
+            12
+          ],
+          "relation": "coincident (plane on plane, can be pushed into contact)",
+          "gap_min_mm": 0.0,
+          "gap_max_mm": null,
+          "contact_area_mm2": 242.143,
+          "contact_fraction": 0.999
+        }
+      ],
+      "pose": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          -25.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          -100.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          11.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "collision_volume_mm3": 0.0,
+      "notes": []
+    }
+  ]
+}

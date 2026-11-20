@@ -1,0 +1,15 @@
+# press_fit.step: faces [1] of press_fit/pin_10_03
+
+Selected faces:
+     1  cylinder r=5.015 axis=[0.0, 0.0, 1.0] at [0.0, 100.0, 10.0] convex
+
+3 match(es)
+
+[1] CLEARANCE 0.235 mm, cylindrical (2 DOF) on press_fit/block
+    selected [1] -> press_fit/block faces [9]: concentric (cylinder in cylinder), radial gap 0.235 mm; contact 659.3 mm2 (100%)
+
+[2] INTERFERENCE 0.015 mm, cylindrical (2 DOF) on press_fit/block
+    selected [1] -> press_fit/block faces [7]: concentric (cylinder in cylinder), radial gap -0.015 mm; contact 629.8 mm2 (100%)
+
+[3] INTERFERENCE 0.015 mm, cylindrical (2 DOF) on press_fit/block
+    selected [1] -> press_fit/block faces [8]: concentric (cylinder in cylinder), radial gap -0.015 mm; contact 629.8 mm2 (100%)

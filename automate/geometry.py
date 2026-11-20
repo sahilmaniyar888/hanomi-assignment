@@ -72,9 +72,9 @@ def rotation_between(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     b = b / np.linalg.norm(b)
     v = np.cross(a, b)
     c = float(np.dot(a, b))
-    if np.linalg.norm(v) < 1e-12:
-        if c > 0:
-            return np.eye(3)
+    if c > 1 - 1e-12:
+        return np.eye(3)
+    if c < -1 + 1e-9:
         # 180 degrees about any axis perpendicular to a
         p = np.array([1.0, 0, 0]) if abs(a[0]) < 0.9 else np.array([0, 1.0, 0])
         k = np.cross(a, p)

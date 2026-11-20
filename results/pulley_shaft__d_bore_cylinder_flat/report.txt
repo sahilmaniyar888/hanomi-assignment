@@ -1,0 +1,11 @@
+# pulley_shaft.step: faces [4, 5] of pulley_shaft/pulley
+
+Selected faces:
+     4  cylinder r=7 axis=[0.0, 0.0, 1.0] at [200.0, 0.0, 0.0] concave
+     5  plane n=[0.0, -1.0, 0.0] p=[200.0, 5.5, 0.0]
+
+1 match(es)
+
+[1] EXACT, prismatic (1 DOF) on pulley_shaft/motor
+    selected [4] -> pulley_shaft/motor faces [7]: concentric (cylinder in cylinder); contact 692.5 mm2 (100%)
+    selected [5] -> pulley_shaft/motor faces [8]: coincident (plane on plane); contact 173.2 mm2 (100%)

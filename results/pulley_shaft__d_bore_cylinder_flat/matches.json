@@ -1,0 +1,89 @@
+{
+  "assembly": "pulley_shaft.step",
+  "selected_part": "pulley_shaft/pulley",
+  "selected_faces": [
+    4,
+    5
+  ],
+  "settings": {
+    "clearance_abs": 0.5,
+    "clearance_rel": 0.03,
+    "interference": 0.05,
+    "exact_tol": 0.01,
+    "angle_tol_deg": 0.5,
+    "min_contact": 0.2,
+    "min_selected": 0.1,
+    "check_collision": true,
+    "collision_frac": 0.0002,
+    "max_leaves": 20000
+  },
+  "matches": [
+    {
+      "parts": [
+        "pulley_shaft/motor"
+      ],
+      "fit": "EXACT",
+      "clearance_mm": 0.0,
+      "joint": "prismatic",
+      "degrees_of_freedom": 1,
+      "pairs": [
+        {
+          "selected_faces": [
+            4
+          ],
+          "part": "pulley_shaft/motor",
+          "matched_faces": [
+            7
+          ],
+          "relation": "concentric (cylinder in cylinder)",
+          "gap_min_mm": 0.0,
+          "gap_max_mm": 0.0,
+          "contact_area_mm2": 692.459,
+          "contact_fraction": 0.999
+        },
+        {
+          "selected_faces": [
+            5
+          ],
+          "part": "pulley_shaft/motor",
+          "matched_faces": [
+            8
+          ],
+          "relation": "coincident (plane on plane)",
+          "gap_min_mm": 0.0,
+          "gap_max_mm": 0.0,
+          "contact_area_mm2": 173.205,
+          "contact_fraction": 1.0
+        }
+      ],
+      "pose": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -200.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          42.944444
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "collision_volume_mm3": 0.0,
+      "notes": []
+    }
+  ]
+}

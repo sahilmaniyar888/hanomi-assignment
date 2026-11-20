@@ -1,0 +1,33 @@
+# chuck4.step: faces [6, 7, 8, 9] of chuck4/chuck_key
+
+Selected faces:
+     6  plane n=[-1.0, 0.0, 0.0] p=[156.0, 0.0, 0.0]
+     7  plane n=[0.0, -1.0, 0.0] p=[160.0, -4.0, 0.0]
+     8  plane n=[1.0, 0.0, 0.0] p=[164.0, 0.0, 0.0]
+     9  plane n=[0.0, 1.0, 0.0] p=[160.0, 4.0, 0.0]
+
+4 match(es)
+
+[1] EXACT, prismatic (1 DOF) on chuck4/jaw_screw_1
+    selected [6] -> chuck4/jaw_screw_1 faces [4]: coincident (plane on plane); contact 74.7 mm2 (93%)
+    selected [7] -> chuck4/jaw_screw_1 faces [5]: coincident (plane on plane); contact 74.7 mm2 (93%)
+    selected [8] -> chuck4/jaw_screw_1 faces [6]: coincident (plane on plane); contact 74.7 mm2 (93%)
+    selected [9] -> chuck4/jaw_screw_1 faces [7]: coincident (plane on plane); contact 74.7 mm2 (93%)
+
+[2] EXACT, prismatic (1 DOF) on chuck4/jaw_screw_2
+    selected [6] -> chuck4/jaw_screw_2 faces [4]: coincident (plane on plane); contact 74.7 mm2 (93%)
+    selected [7] -> chuck4/jaw_screw_2 faces [5]: coincident (plane on plane); contact 74.7 mm2 (93%)
+    selected [8] -> chuck4/jaw_screw_2 faces [6]: coincident (plane on plane); contact 74.7 mm2 (93%)
+    selected [9] -> chuck4/jaw_screw_2 faces [7]: coincident (plane on plane); contact 74.7 mm2 (93%)
+
+[3] EXACT, prismatic (1 DOF) on chuck4/jaw_screw_3
+    selected [6] -> chuck4/jaw_screw_3 faces [4]: coincident (plane on plane); contact 74.7 mm2 (93%)
+    selected [7] -> chuck4/jaw_screw_3 faces [5]: coincident (plane on plane); contact 74.7 mm2 (93%)
+    selected [8] -> chuck4/jaw_screw_3 faces [6]: coincident (plane on plane); contact 74.7 mm2 (93%)
+    selected [9] -> chuck4/jaw_screw_3 faces [7]: coincident (plane on plane); contact 74.7 mm2 (93%)
+
+[4] EXACT, prismatic (1 DOF) on chuck4/jaw_screw_4
+    selected [6] -> chuck4/jaw_screw_4 faces [4]: coincident (plane on plane); contact 74.7 mm2 (93%)
+    selected [7] -> chuck4/jaw_screw_4 faces [5]: coincident (plane on plane); contact 74.7 mm2 (93%)
+    selected [8] -> chuck4/jaw_screw_4 faces [6]: coincident (plane on plane); contact 74.7 mm2 (93%)
+    selected [9] -> chuck4/jaw_screw_4 faces [7]: coincident (plane on plane); contact 74.7 mm2 (93%)

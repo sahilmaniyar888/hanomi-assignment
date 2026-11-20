@@ -1,0 +1,27 @@
+# WM290V_RedrawStart.stp: faces [2, 4, 16, 18] of 01. Test00/TOS Svitavy 125.1/Assem1.1/Key.1
+
+Selected faces:
+     2  plane n=[-0.9812, 0.1931, -0.0] p=[-61.427, 0.753, 59.583]
+     4  plane n=[0.1931, 0.9812, 0.0] p=[-56.847, 3.827, 59.583]
+    16  plane n=[0.9812, -0.1931, 0.0] p=[-53.773, -0.753, 59.583]
+    18  plane n=[-0.1931, -0.9812, -0.0] p=[-58.353, -3.827, 59.583]
+
+3 match(es)
+
+[1] CLEARANCE 0.400 mm, prismatic (1 DOF) on 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.1
+    selected [2] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.1 faces [4]: parallel planes, gap 0.000..0.400 mm; contact 54.0 mm2 (77%)
+    selected [4] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.1 faces [6]: parallel planes, gap 0.000..0.400 mm; contact 54.3 mm2 (77%)
+    selected [16] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.1 faces [8]: parallel planes, gap 0.000..0.400 mm; contact 54.0 mm2 (77%)
+    selected [18] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.1 faces [12]: parallel planes, gap 0.000..0.400 mm; contact 54.3 mm2 (77%)
+
+[2] CLEARANCE 0.400 mm, prismatic (1 DOF) on 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.2
+    selected [2] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.2 faces [4]: parallel planes, gap 0.000..0.400 mm; contact 54.0 mm2 (77%)
+    selected [4] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.2 faces [6]: parallel planes, gap 0.000..0.400 mm; contact 54.4 mm2 (77%)
+    selected [16] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.2 faces [8]: parallel planes, gap 0.000..0.400 mm; contact 54.0 mm2 (77%)
+    selected [18] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.2 faces [12]: parallel planes, gap 0.000..0.400 mm; contact 54.4 mm2 (77%)
+
+[3] CLEARANCE 0.400 mm, prismatic (1 DOF) on 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.3
+    selected [2] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.3 faces [4]: parallel planes, gap 0.000..0.400 mm; contact 54.0 mm2 (77%)
+    selected [4] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.3 faces [6]: parallel planes, gap 0.000..0.400 mm; contact 54.3 mm2 (77%)
+    selected [16] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.3 faces [8]: parallel planes, gap 0.000..0.400 mm; contact 54.0 mm2 (77%)
+    selected [18] -> 01. Test00/TOS Svitavy 125.1/Assem1.1/Pinion M1.8 10T.3 faces [12]: parallel planes, gap 0.000..0.400 mm; contact 54.3 mm2 (77%)

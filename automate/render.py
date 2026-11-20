@@ -80,16 +80,25 @@ class Scene:
         views = views or [(25, -60)]
         focus = focus or [self.bounds()]
         n = len(focus)
-        fig = plt.figure(figsize=(6 * n, 6), dpi=110)
+        cols = min(n, 3)
+        rows = (n + cols - 1) // cols
+        fig = plt.figure(figsize=(5.5 * cols, 5.5 * rows), dpi=100)
         light = np.array([0.4, -0.5, 0.75])
         light /= np.linalg.norm(light)
         for k, (lo, hi) in enumerate(focus):
-            ax = fig.add_subplot(1, n, k + 1, projection="3d")
+            ax = fig.add_subplot(rows, cols, k + 1, projection="3d")
             c = (lo + hi) / 2
             r = max(float(np.max(hi - lo)) / 2 * 1.15, 1e-3)
-            for v, t, rgb, alpha in self.items:
+            # matplotlib does not depth-sort between objects: draw context parts as
+            # light ghosts first and the coloured faces on top so they stay visible
+            ax.computed_zorder = False
+            ordered = sorted(self.items, key=lambda it: it[2] != GREY)
+            for v, t, rgb, alpha in ordered:
+                if rgb == GREY:
+                    alpha = min(alpha, 0.5 if k == 0 else 0.15)
                 tri = v[t]
-                keep = np.all((tri >= c - r * 1.6) & (tri <= c + r * 1.6), axis=(1, 2))
+                cen = tri.mean(axis=1)
+                keep = np.all((cen >= c - r * 1.3) & (cen <= c + r * 1.3), axis=1)
                 tri = tri[keep]
                 if not len(tri):
                     continue
@@ -97,9 +106,10 @@ class Scene:
                 nn = np.linalg.norm(nrm, axis=1, keepdims=True)
                 nrm = nrm / np.where(nn > 0, nn, 1)
                 shade = 0.55 + 0.45 * np.abs(nrm @ light)
-                cols = np.clip(np.array(rgb)[None, :] * shade[:, None], 0, 1)
-                cols = np.hstack([cols, np.full((len(cols), 1), alpha)])
-                pc = Poly3DCollection(tri, facecolors=cols, edgecolors="none", linewidths=0)
+                rgba = np.clip(np.array(rgb)[None, :] * shade[:, None], 0, 1)
+                rgba = np.hstack([rgba, np.full((len(rgba), 1), alpha)])
+                pc = Poly3DCollection(tri, facecolors=rgba, edgecolors="none", linewidths=0)
+                pc.set_zorder(1 if rgb == GREY else (3 if alpha < 1 else 5))
                 ax.add_collection3d(pc)
             ax.set_xlim(c[0] - r, c[0] + r)
             ax.set_ylim(c[1] - r, c[1] + r)

@@ -1,0 +1,17 @@
+# keyed_shaft.step: faces [1, 2, 3, 4, 5] of keyed_shaft/key_form_a
+
+Selected faces:
+     1  cylinder r=4 axis=[0.0, 0.0, -1.0] at [12.0, -100.0, 3.5] convex
+     2  plane n=[0.0, -1.0, 0.0] p=[0.0, -104.0, 3.5]
+     3  cylinder r=4 axis=[0.0, 0.0, -1.0] at [-12.0, -100.0, 3.5] convex
+     4  plane n=[0.0, 1.0, 0.0] p=[0.0, -96.0, 3.5]
+     5  plane n=[0.0, 0.0, -1.0] p=[0.0, -100.0, 0.0]
+
+1 match(es)
+
+[1] EXACT, rigid (0 DOF) on keyed_shaft/shaft
+    selected [1] -> keyed_shaft/shaft faces [5]: concentric (cylinder in cylinder); contact 46.8 mm2 (100%)
+    selected [2] -> keyed_shaft/shaft faces [4]: coincident (plane on plane); contact 84.0 mm2 (100%)
+    selected [3] -> keyed_shaft/shaft faces [6]: concentric (cylinder in cylinder); contact 46.8 mm2 (100%)
+    selected [4] -> keyed_shaft/shaft faces [7]: coincident (plane on plane); contact 84.0 mm2 (100%)
+    selected [5] -> keyed_shaft/shaft faces [12]: coincident (plane on plane, can be pushed into contact); contact 242.1 mm2 (100%)

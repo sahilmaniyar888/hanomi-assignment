@@ -26,9 +26,11 @@ def classify_joint(points: np.ndarray, normals: np.ndarray, rel_tol: float = 2e-
     p = p / L
     n = normals / np.linalg.norm(normals, axis=1, keepdims=True)
     rows = np.hstack([np.cross(p, n), n])
-    _, s, Vt = np.linalg.svd(rows, full_matrices=True)
-    s_full = np.zeros(6)
-    s_full[: len(s)] = s
+    # null space of the N x 6 constraint matrix, from the 6 x 6 normal matrix
+    # (singular values of `rows` are the square roots of its eigenvalues)
+    M = rows.T @ rows
+    _, ev, Vt = np.linalg.svd(M)
+    s_full = np.sqrt(np.clip(ev, 0, None))
     rank = int(np.sum(s_full > rel_tol * max(s_full[0], 1e-12)))
     basis = Vt[rank:]  # each row: (w, v) in scaled coordinates
     dof = 6 - rank

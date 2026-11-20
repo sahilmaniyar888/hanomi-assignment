@@ -100,8 +100,9 @@ def keyed_shaft():
 
 def vice():
     """Bench vice: sliding jaw rides a 20 mm rail with 0.2 mm each side; plus two other rails."""
-    # base plate 25 thick: a 20.4 channel would also (correctly) fit over a 20 mm plate edge
-    body = Pos(0, 0, -2.5) * Box(200, 60, 25) + Pos(0, 0, 15) * Box(150, 20, 10) + Pos(-90, 0, 30) * Box(20, 60, 40)
+    # base plate 25 thick and fixed jaw 30 thick: a 20.4 channel would also
+    # (correctly) fit over any 20 mm thick plate edge or block
+    body = Pos(0, 0, -2.5) * Box(200, 60, 25) + Pos(0, 0, 15) * Box(150, 20, 10) + Pos(-85, 0, 30) * Box(30, 60, 40)
     body = labelled(body, "vice_body")
     jaw = Pos(20, 0, 25) * (Box(40, 50, 30) - Pos(0, 0, -10) * Box(40, 20.4, 10))
     jaw = labelled(jaw, "sliding_jaw")
@@ -123,7 +124,9 @@ def pulley_shaft():
     rnd = labelled(Pos(0, 150, 0) * (Box(40, 40, 20) + Pos(0, 0, 30) * Cylinder(7, 40)), "round_shaft")
     e6 = labelled(Pos(0, 300, 0) * (Box(40, 40, 20) + Pos(0, 0, 30) * d_shaft(7, 6.0)), "d_shaft_flat_too_high")
     big = labelled(Pos(0, 450, 0) * (Box(40, 40, 20) + Pos(0, 0, 30) * Cylinder(8, 40)), "shaft_16mm")
-    return [motor, pulley, rnd, e6, big]
+    # a plain 14 mm bore: fits every 14 mm shaft, D or round
+    idler = labelled(Pos(200, 150, 0) * (Cylinder(25, 20) - Cylinder(7, 22)), "idler_round_bore")
+    return [motor, pulley, rnd, e6, big, idler]
 
 
 def _groove_pulley(r_out, half_groove_deg, depth=12.0, top_width=13.0, width=20.0):
@@ -243,7 +246,9 @@ def selections(name: str, path: Path) -> list[dict]:
         flat = [d.face_id for d in ds if d.kind == "plane" and abs(abs(d.direction[1]) - 1) < 1e-6]
         add("D bore: cylinder + flat", inst.name, bore + flat,
             {"count": 1, "fit": "EXACT", "joint": "prismatic", "parts": ["motor"]})
-        add("bore cylinder only", inst.name, bore,
+        inst2, ds2 = _faces(index, "idler_round_bore")
+        bore2 = [d.face_id for d in ds2 if d.kind == "cylinder" and d.convex < 0]
+        add("round bore only", inst2.name, bore2,
             {"count": 3, "joint": "cylindrical", "parts": ["motor", "round_shaft", "d_shaft_flat_too_high"]})
     elif name == "vbelt":
         inst, ds = _faces(index, "v_belt")

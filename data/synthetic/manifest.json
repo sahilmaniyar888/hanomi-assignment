@@ -113,8 +113,8 @@
         }
       },
       {
-        "label": "bore cylinder only",
-        "instance": "pulley_shaft/pulley",
+        "label": "round bore only",
+        "instance": "pulley_shaft/idler_round_bore",
         "faces": [
           4
         ],
