@@ -157,7 +157,9 @@ block. A learned model has no training data here, and wouldn't tell you
   It's also the slow case: up to ~3 min.
 - **Collision is only checked against the matched part**, not the rest of
   the assembly.
-- **No gears, threads or cams** (line/point contact), and no free-form faces.
+- **Free-form faces are skipped.** Planes, cylinders, cones, spheres and tori
+  are handled (B-splines that are really one of these get converted), but a
+  truly free-form face is ignored with a message.
 - **Nominal sizes only.** A press fit drawn line-to-line shows as exact.
   STEP doesn't carry H7/g6.
 - **Speed.** The lathe takes ~40 s to index and ~40 s per search, mostly
@@ -173,7 +175,8 @@ block. A learned model has no training data here, and wouldn't tell you
 3. Check collision against every nearby part, and flag "fits, but blocked by
    the cover".
 4. Solve the spin exactly for round-only selections instead of sampling.
-5. Gears and threads (module/pitch from the flank geometry).
+5. Match free-form faces too: compare them by sampled shape (curvature and
+   point-to-surface distance after the pose is solved) instead of by type.
 6. Group repeats ("3 × pinion socket") and rank by distance from where the
    part is now.
 7. A small browser viewer: click faces, see matches light up (the GLB is
