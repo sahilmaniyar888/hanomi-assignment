@@ -4,3 +4,5 @@ __pycache__/
 results/_run.log
 # third-party example assembly (22 MB); see README for the download link
 data/WM290V_RedrawStart.stp
+.venv/
+results/demo_*/
