@@ -70,6 +70,118 @@ The `-o` option specifies the output directory. The tool writes four files:
 
 The fit thresholds can be adjusted using `--clearance`, `--interference` and `--exact-tol`. By default, the clearance threshold is 0.5 mm or 3% of the relevant diameter, the interference threshold is 0.05 mm, and the exact-fit tolerance is 0.01 mm.
 
+## Demo walkthrough
+
+Run these in order from the repository root (Windows PowerShell). The lathe
+searches take 1–4 minutes each, so those steps open the saved results in
+`results/`. The synthetic searches take a few seconds and run live.
+
+### 0. Environment and tests
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+pytest            # 13 passed (about 6 minutes)
+```
+
+### 1. Real lathe: chuck key → 3 pinion sockets
+
+The lathe assembly has 65 component instances and about 8,200 faces.
+
+```powershell
+type results\lathe_chuck_key\report.txt
+start results\lathe_chuck_key\render.png
+```
+
+To run it live (about 4 minutes):
+
+```powershell
+python -m automate match data\WM290V_RedrawStart.stp --instance "Key.1" --faces 2 4 16 18 -o results\live_lathe_key
+```
+
+| | Selected: chuck key `Key.1` | Matched: `Pinion M1.8 10T.1/.2/.3` |
+|---|---|---|
+| Faces | 2, 4, 16, 18 (square drive) | 4, 6, 8, 12 on each pinion |
+| Size | 7.8 mm across flats | 8.2 mm socket |
+| Feature relationships | 2 pairs of opposite planes (normals at 180°), pairs at 90° to each other, 7.8 mm apart, material inside (a key) | Same angles, walls facing inward (a socket), 8.2 mm apart |
+| Result | 3 matches, CLEARANCE 0.40 mm, prismatic (1 DOF), 77% contact per face | |
+
+All three pinion sockets are found. Engraved lettering on the chuck label has
+walls at about the right spacing, but all four faces can't fit there at the same
+position, so it is rejected.
+
+### 2. Real lathe: two taper-lock bushes → two different pulleys
+
+```powershell
+type results\lathe_taper_bush_1210\report.txt
+start results\lathe_taper_bush_1210\render.png
+type results\lathe_taper_bush_1610\report.txt
+start results\lathe_taper_bush_1610\render.png
+```
+
+| Bush (selected faces) | Bush outer taper | Matched pulley taper bore | Result |
+|---|---|---|---|
+| 1210 TL 20 (faces 3, 8) | cone, 4° half-angle, Ø44.04–47.40 mm, 24.0 mm long | 80 x 1 SPZ 1210 TL, faces 1, 3: Ø44.19–47.40 mm, 22.9 mm long | EXACT, revolute (1 DOF), 3,073.6 mm² contact (100%) |
+| 1610 x 38 (faces 5, 6) | cone, 4° half-angle, Ø53.60–56.82 mm, 23.0 mm long | 180 x 1 SPZ 1610 TL, faces 1, 3: Ø53.73–56.90 mm, 22.6 mm long | EXACT, revolute (1 DOF), 4,398.5 mm² contact (100%) |
+
+The relationships checked:
+
+- **Same surface type and opposite material:** convex cone on the bush, concave cone in the pulley.
+- **Same half-angle (4°, within 0.5°):** both bushes pass this check against both pulleys, because both are standard taper-lock tapers.
+- **Coaxial, and the diameter ranges must overlap:** the two halves of each taper (faces 3 and 8, faces 5 and 6) lie on one cone, so they are merged and must sit on one common axis. The 1210 taper (Ø44–47.4) only reaches Ø53.7–56.9 of the 1610 pulley if it moves about 45 mm along the axis, outside the bore. At that position there is no contact area, so it is rejected. The same happens the other way round, so each bush finds only its own pulley.
+- **No overlap with the pulley:** checked with a Boolean intersection.
+
+### 3. Synthetic 4-jaw chuck: one key → all 4 sockets (live, about 8 s)
+
+The synthetic assemblies test cases where the expected answer is known,
+including look-alike candidates that must be rejected.
+
+```powershell
+python -m automate match data\synthetic\chuck4.step --instance "chuck4/chuck_key" --faces 6 7 8 9 -o results\live_chuck
+type results\live_chuck\report.txt
+start results\live_chuck\render.png
+```
+
+| | Selected: `chuck_key` faces 6–9 | Matched |
+|---|---|---|
+| Size | 8 mm square drive | 8 mm square socket in `jaw_screw_1/2/3/4`, faces 4–7 |
+| Feature relationships | 4 planes, opposite normals at 180°, neighbours at 90°, 8 mm apart | Same, walls facing inward |
+| Result | 4 matches, EXACT, prismatic (1 DOF), 93% contact | |
+| Rejected | `square_boss` 8 mm (a block, material on the wrong side), `loose_square_socket` 9.5 mm (gap 1.5 mm is above the 0.5 mm limit), `round_socket` (cylinder, not planes) | |
+
+### 4. Synthetic bench vice: exact fit vs sliding fit (live, about 5 s)
+
+```powershell
+python -m automate match data\synthetic\vice.step --instance "vice/sliding_jaw" --faces 5 6 7 -o results\live_vice
+type results\live_vice\report.txt
+start results\live_vice\render.png
+```
+
+| | Selected: `sliding_jaw` faces 5, 6, 7 | `tight_rail` | `vice_body` |
+|---|---|---|---|
+| Size | channel 20.4 mm wide (two sides) + ceiling | rail 20.4 mm wide | rail 20.0 mm wide |
+| Feature relationships | 2 parallel side planes facing each other 20.4 mm apart, ceiling at 90° to both | sides 8, 10 and top 11 | sides 9, 11 and top 12 |
+| Fit | | EXACT, faces coincide, 100% contact | CLEARANCE 0.40 mm: each side gap 0.000–0.400 mm, faces stay parallel and never need to touch |
+| Joint | | prismatic (1 DOF): slides along the rail | prismatic (1 DOF): slides along the rail |
+| Rejected | `narrow_rail` 19.0 mm (gap 1.4 mm is above the 0.5 mm limit) | | |
+
+The same three faces give an exact fit on one rail and a sliding clearance fit
+on the other. The fit comes from the linear-programming gap ranges, and the
+sliding direction comes from the null space of the contact constraints.
+
+### 5. Other fit types (saved results)
+
+```powershell
+type results\press_fit__pin_cylinder\report.txt     # Ø10.03 pin: INTERFERENCE 0.015 mm in 2 × Ø10 holes, CLEARANCE 0.235 mm in Ø10.5
+type results\ball_joint__ball\report.txt            # R10 ball: EXACT in R10, CLEARANCE 0.20 mm in R10.2, R12 rejected
+type results\vbelt__belt_flanks_2_cones\report.txt  # 40° belt flanks: 40° groove only, 34° SPZ groove rejected
+type results\pulley_shaft__d_bore_cylinder_flat\report.txt  # D-bore: motor D-shaft only
+```
+
+### 6. 3D view
+
+Open any `results\<case>\scene.glb` in a glTF viewer, for example by dragging it
+into https://gltf-viewer.donmccurdy.com.
+
 ## Results
 
 ### Lathe assembly (65 component instances, approximately 8,200 faces)
